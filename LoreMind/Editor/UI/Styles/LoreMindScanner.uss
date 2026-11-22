@@ -1,0 +1,322 @@
+/* ============================================================
+   LoreMindScanner.uss - Scanner window styles
+   Layered on top of LoreMindCommon.uss + LoreMindWindow.uss
+   ============================================================ */
+
+/* === File List Row === */
+.lm-scanner-file-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+    margin: 1px 0;
+}
+
+.lm-scanner-file-row:hover {
+    background-color: var(--unity-colors-highlight-background);
+}
+
+.lm-scanner-file-row__toggle {
+    width: 16px;
+    margin-right: 4px;
+}
+
+.lm-scanner-file-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lm-scanner-file-row__meta {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.lm-scanner-file-row__category {
+    width: 60px;
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+    -unity-text-align: middle-right;
+    margin-right: 8px;
+}
+
+.lm-scanner-file-row__size {
+    width: 55px;
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+    -unity-text-align: middle-right;
+    margin-right: 4px;
+}
+
+.lm-scanner-file-row__remove {
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    -unity-text-align: middle-center;
+}
+
+/* === Directory Header Row (with exclude button) === */
+.lm-scanner-dir-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0 2px 0;
+    padding: 2px 4px;
+}
+
+.lm-scanner-dir-header__label {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+    flex-grow: 1;
+}
+
+.lm-scanner-dir-header__exclude {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    padding: 0 6px;
+    height: 16px;
+    opacity: 0;
+    flex-shrink: 0;
+}
+
+.lm-scanner-dir-header:hover .lm-scanner-dir-header__exclude {
+    opacity: 1;
+}
+
+/* === Category Filter Toolbar === */
+.lm-scanner-category-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 4px 0;
+}
+
+.lm-scanner-category-btn {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    padding: 1px 8px;
+    margin: 1px 4px 1px 0;
+    height: 18px;
+    border-width: 1px;
+    border-radius: 3px;
+}
+
+/* All files in category selected */
+.lm-scanner-category-btn--all {
+    background-color: rgba(50, 100, 170, 0.25);
+    border-color: rgb(50, 100, 170);
+    color: rgb(200, 220, 240);
+}
+
+.lm-scanner-category-btn--all:hover {
+    background-color: rgba(50, 100, 170, 0.35);
+}
+
+/* Some files in category selected */
+.lm-scanner-category-btn--partial {
+    border-color: rgba(50, 100, 170, 0.5);
+}
+
+/* No files in category selected */
+.lm-scanner-category-btn--none {
+    opacity: 0.5;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.lm-scanner-category-btn--none:hover {
+    opacity: 0.75;
+}
+
+/* === Credit Bar === */
+.lm-scanner-credit-bar {
+    margin: 4px 0;
+}
+
+.lm-scanner-credit-bar__label {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 2px 0;
+}
+
+.lm-scanner-credit-bar__label Label {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+}
+
+/* === Supported Formats Line === */
+.lm-scanner-formats {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+    margin: 2px 0 4px 0;
+}
+
+/* === File List ScrollView === */
+.lm-scanner-file-list {
+    max-height: 300px;
+    margin: 4px 0;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    padding: 4px;
+}
+
+/* === Step items in How It Works === */
+.lm-scanner-step {
+    margin-bottom: 4px;
+}
+
+.lm-scanner-step__title {
+    -unity-font-style: bold;
+    margin-bottom: 1px;
+}
+
+.lm-scanner-step__desc {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+    white-space: normal;
+    margin-left: 4px;
+}
+
+/* === Lore types bullet list === */
+.lm-scanner-lore-list {
+    white-space: normal;
+    margin: 4px 0 4px 8px;
+}
+
+/* === TextField label-above layout === */
+.lm-scanner-field {
+    flex-direction: column;
+    margin: 4px 0;
+}
+
+.lm-scanner-field > .unity-base-field__label {
+    min-width: auto;
+    margin-bottom: 4px;
+}
+
+.lm-scanner-field > .unity-base-field__input {
+    flex-grow: 1;
+    min-height: 22px;
+    align-self: stretch;
+}
+
+/* Multiline text fields: wrap text and scroll */
+.lm-scanner-field .unity-base-text-field__input--multiline {
+    white-space: normal;
+    overflow: scroll;
+}
+
+/* Hint text below form fields */
+.lm-scanner-hint {
+    margin-top: 4px;
+}
+
+/* === Progress section overrides === */
+.lm-scanner-progress ProgressBar {
+    margin: 4px 0;
+}
+
+/* === Wizard Header === */
+.lm-scanner-header {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 4px 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+}
+
+/* === Step Bar === */
+.lm-scanner-step-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+    background-color: var(--unity-colors-toolbar-background);
+}
+
+.lm-scanner-step-bar__item {
+    padding: 2px 8px;
+    color: var(--lm-inactive);
+}
+
+.lm-scanner-step-bar__item--active {
+    -unity-font-style: bold;
+    color: var(--unity-colors-default-text);
+}
+
+.lm-scanner-step-bar__item--completed {
+    color: var(--lm-accent);
+}
+
+.lm-scanner-step-bar__item--completed:hover {
+    color: var(--lm-accent-hover);
+}
+
+.lm-scanner-step-bar__item--future {
+    opacity: 0.6;
+}
+
+.lm-scanner-step-bar__chevron {
+    margin: 0 2px;
+    color: var(--lm-inactive);
+}
+
+/* === Pinned Footer === */
+.lm-scanner-footer {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-default-border);
+    background-color: var(--unity-colors-toolbar-background);
+}
+
+/* === Rescan Notice Bar === */
+.lm-scanner-rescan-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: var(--unity-colors-toolbar-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+/* === Rescan Result (dismissible) === */
+.lm-scanner-rescan-result {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.lm-scanner-rescan-result > .unity-help-box {
+    flex-grow: 1;
+}
+
+.lm-scanner-rescan-result__dismiss {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 2px 0 0 4px;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+
+.lm-scanner-rescan-result__dismiss:hover {
+    background-color: var(--unity-colors-highlight-background);
+}
+
+/* === HelpBox Spacing (scanner context) ===
+   Unity HelpBoxes have tight default padding. Increase for readability. */
+.lm-scanner-privacy-box {
+    padding: 12px 16px 12px 12px;
+    margin-top: 12px;
+}

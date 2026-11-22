@@ -1,0 +1,455 @@
+/* ============================================================
+   LoreMindCommon.uss - Shared styles for all LoreMind editors
+   Uses --unity-colors-* for automatic dark/light theme support
+   ============================================================ */
+
+/* Custom Properties (LoreMind brand + semantic tokens) */
+:root {
+    --lm-accent: rgb(50, 100, 170);
+    --lm-accent-hover: rgb(65, 115, 190);
+    --lm-success: rgb(46, 160, 46);
+    --lm-warning: rgb(190, 145, 30);
+    --lm-error: rgb(180, 50, 50);
+    --lm-inactive: rgb(128, 128, 128);
+}
+
+/* === Section Box ===
+   Transparent background with a border to group related controls. */
+.lm-section-box {
+    padding: 12px 16px;
+    margin: 4px 0 8px 0;
+    border-width: 1px;
+    border-radius: 0;
+    border-color: var(--unity-colors-default-border);
+    background-color: transparent;
+}
+
+.lm-section-box--borderless {
+    border-width: 0;
+    padding: 4px 0;
+    margin: 8px 0;
+}
+
+.lm-section-box--prominent {
+    padding: 16px;
+    margin-bottom: 8px;
+    background-color: var(--unity-colors-toolbar-background);
+}
+
+.lm-section-box--status {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* === Headers === */
+.lm-header {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_normal_size); /* 12px */
+    margin: 16px 0 4px 0;
+}
+
+.lm-header--window {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_very_big_size); /* 19px */
+    margin: 12px 0 4px 0;
+}
+
+.lm-header--sub {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_big_size); /* 14px */
+    margin: 4px 0;
+}
+
+.lm-header--section {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_normal_size); /* 12px */
+    margin: 16px 0 8px 0;
+    color: var(--unity-colors-label-text);
+}
+
+/* === Status Indicator (dot + label) === */
+.lm-status-indicator {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 0;
+}
+
+.lm-status-indicator__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    margin-right: 6px;
+}
+
+.lm-status-indicator__dot--active {
+    background-color: var(--lm-success);
+}
+
+.lm-status-indicator__dot--warning {
+    background-color: var(--lm-warning);
+}
+
+.lm-status-indicator__dot--error {
+    background-color: var(--lm-error);
+}
+
+.lm-status-indicator__dot--inactive {
+    background-color: var(--lm-inactive);
+}
+
+.lm-status-indicator__label {
+    -unity-font-style: normal;
+}
+
+.lm-status-indicator__label--active {
+    color: var(--lm-success);
+}
+
+.lm-status-indicator__label--warning {
+    color: var(--unity-colors-warning-text);
+}
+
+.lm-status-indicator__label--error {
+    color: var(--unity-colors-error-text);
+}
+
+.lm-status-indicator__label--inactive {
+    color: var(--lm-inactive);
+}
+
+/* === Preview Box ===
+   Recessed look for preview/display areas. */
+.lm-preview-box {
+    padding: 8px;
+    margin: 4px 0;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-default-border);
+    background-color: var(--unity-colors-input_field-background);
+}
+
+/* === Buttons ===
+   Foundations tiers: Mini (18px), Default (20px), Large (24px).
+   Prominent maps to Large with bold/color styling for visual emphasis. */
+.lm-btn--mini {
+    height: 18px;
+    padding: 2px 6px;
+}
+
+.lm-btn {
+    height: 20px;
+    padding: 3px 8px;
+}
+
+.lm-btn--large {
+    height: 24px;
+    padding: 5px 12px;
+    -unity-font-style: bold;
+}
+
+.lm-btn--prominent {
+    height: 24px;
+    padding: 5px 12px;
+    font-size: var(--unity-metrics-default-font_normal_size); /* 12px */
+    -unity-font-style: bold;
+}
+
+/* Destructive actions: Delete, Clear, Reset buttons */
+.lm-btn--destructive {
+    color: var(--lm-error);
+    background-color: transparent;
+    border-color: var(--lm-error);
+}
+
+.lm-btn--destructive:hover {
+    background-color: var(--lm-error);
+    color: white;
+}
+
+/* Primary CTA button */
+.lm-btn--primary {
+    background-color: var(--lm-accent);
+    color: white;
+    -unity-font-style: bold;
+}
+
+.lm-btn--primary:hover {
+    background-color: var(--lm-accent-hover);
+}
+
+/* === Key-Value Row (for PropertyDrawers) === */
+.lm-kv-row {
+    flex-direction: row;
+    margin: 2px 0;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+}
+
+.lm-kv-row__key {
+    flex-grow: 2;
+    flex-basis: 0;
+    margin-right: 4px;
+}
+
+.lm-kv-row__value {
+    flex-grow: 3;
+    flex-basis: 0;
+    margin-left: 4px;
+}
+
+/* === Context Group (RuntimeContext drawer foldouts) === */
+.lm-context-group {
+    margin: 2px 0;
+}
+
+/* === List Items (ControlPanel lists) === */
+.lm-list-item {
+    padding: 8px 12px;
+    margin: 4px 0;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-default-border);
+    background-color: transparent;
+}
+
+.lm-list-item:hover {
+    background-color: var(--unity-colors-highlight-background);
+}
+
+.lm-list-item--selected {
+    background-color: var(--unity-colors-highlight-background);
+    border-color: var(--unity-colors-highlight-background);
+    color: var(--unity-colors-highlight-text);
+}
+
+/* === Separator === */
+.lm-separator {
+    height: 1px;
+    background-color: var(--unity-colors-default-border);
+    margin: 4px 0;
+}
+
+/* === Utility Classes === */
+.lm-hidden {
+    display: none;
+}
+
+.lm-disabled {
+    opacity: 0.4;
+}
+
+.lm-text-mini {
+    font-size: var(--unity-metrics-default-font_small_size); /* 10px */
+    color: var(--unity-colors-label-text);
+}
+
+.lm-text-centered {
+    -unity-text-align: middle-center;
+}
+
+.lm-text-wrap {
+    white-space: normal;
+}
+
+.lm-text-bold {
+    -unity-font-style: bold;
+}
+
+/* === Layout Utilities === */
+.lm-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lm-row--spread {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lm-grow {
+    flex-grow: 1;
+}
+
+/* === Margin Utilities (4px grid) === */
+.lm-mt-sm { margin-top: 4px; }
+.lm-mt-md { margin-top: 8px; }
+.lm-mt-lg { margin-top: 12px; }
+.lm-mb-sm { margin-bottom: 4px; }
+.lm-mb-md { margin-bottom: 8px; }
+.lm-ml-sm { margin-left: 4px; }
+.lm-ml-md { margin-left: 8px; }
+.lm-mr-sm { margin-right: 4px; }
+.lm-mr-md { margin-right: 8px; }
+.lm-mr-lg { margin-right: 12px; }
+
+/* === Text Utilities === */
+.lm-text-italic {
+    -unity-font-style: italic;
+}
+
+/* === Flex Utilities === */
+.lm-flex-wrap {
+    flex-wrap: wrap;
+}
+
+/* === Semantic Color Classes (text) === */
+.lm-color--success { color: var(--lm-success); }
+.lm-color--warning { color: var(--unity-colors-warning-text); }
+.lm-color--error { color: var(--unity-colors-error-text); }
+.lm-color--inactive { color: var(--lm-inactive); }
+
+/* === Semantic Color Classes (background) === */
+.lm-bg--success { background-color: var(--lm-success); }
+.lm-bg--warning { background-color: var(--lm-warning); }
+.lm-bg--error { background-color: var(--lm-error); }
+.lm-bg--inactive { background-color: var(--lm-inactive); }
+.lm-bg--accent { background-color: var(--lm-accent); }
+
+/* === Width Utilities === */
+.lm-w-14 { width: 14px; }
+.lm-w-16 { width: 16px; }
+.lm-w-20 { width: 20px; }
+.lm-w-25 { width: 25px; }
+.lm-w-50 { width: 50px; }
+.lm-w-60 { width: 60px; }
+.lm-w-80 { width: 80px; }
+.lm-w-100 { width: 100px; }
+.lm-w-120 { width: 120px; }
+.lm-w-150 { width: 150px; }
+
+/* === Padding Utilities (4px grid) === */
+.lm-p-sm { padding: 4px; }
+.lm-p-md { padding: 8px; }
+.lm-p-lg { padding: 12px; }
+.lm-pt-sm { padding-top: 4px; }
+.lm-pt-md { padding-top: 8px; }
+.lm-pb-sm { padding-bottom: 4px; }
+.lm-pb-md { padding-bottom: 8px; }
+.lm-pl-md { padding-left: 8px; }
+.lm-pr-md { padding-right: 8px; }
+
+/* === Text Alignment === */
+.lm-text-right { -unity-text-align: middle-right; }
+
+/* === Spacing === */
+.lm-space-xs { height: 4px; }
+.lm-space-sm { height: 8px; }
+.lm-space-md { height: 12px; }
+.lm-space-lg { height: 16px; }
+
+/* === Code Block (read-only code display) === */
+.lm-code-block {
+    background-color: var(--unity-colors-input_field-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-input_field-border);
+    border-radius: 3px;
+    padding: 8px;
+    -unity-font-style: normal;
+    -unity-font: resource("Fonts/RobotoMono-Regular.ttf");
+    white-space: normal;
+}
+
+/* === Indentation (foldout-level nesting) === */
+.lm-indent {
+    padding-left: 15px;
+}
+
+/* === Height Utilities === */
+.lm-min-h-60 {
+    min-height: 60px;
+}
+
+/* === Subsection Headers and Misc === */
+.lm-header--subsection {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_semi_small_size); /* 11px */
+    letter-spacing: 0.5px;
+    margin: 8px 0 4px 0;
+    color: var(--unity-colors-label-text);
+}
+
+.lm-field-aligned {
+    padding-left: 3px;
+    -unity-text-align: middle-left;
+}
+
+/* === Height Utilities for Non-Button Elements === */
+.lm-h-10 { height: 10px; }
+.lm-h-20 { height: 20px; }
+.lm-h-25 { height: 25px; }
+.lm-h-50 { height: 50px; }
+.lm-h-60 { height: 60px; }
+.lm-h-100 { height: 100px; }
+.lm-h-150 { height: 150px; }
+
+/* === Opacity & Alignment === */
+.lm-text-muted { opacity: 0.7; }
+.lm-align-start { align-self: flex-start; }
+
+/* === Secondary Text === */
+.lm-text-secondary {
+    font-size: var(--unity-metrics-default-font_semi_small_size);
+    color: var(--unity-colors-label-text);
+}
+
+/* === List Item Label === */
+.lm-list-item-label {
+    padding-left: 4px;
+}
+
+/* === Margin Utility Extensions === */
+.lm-ml-lg { margin-left: 16px; }
+
+/* === Extended Spacing (Unity Foundations 4/8/12/16/24px grid) === */
+.lm-mt-xl { margin-top: 16px; }
+.lm-mt-xxl { margin-top: 24px; }
+.lm-mb-lg { margin-bottom: 12px; }
+.lm-mb-xl { margin-bottom: 16px; }
+
+/* === Spacious Section Box Variant === */
+.lm-section-box--spacious {
+    padding: 16px 16px 16px 16px;
+    margin: 8px 0 12px 0;
+}
+
+/* === Status Row Styling === */
+.lm-status-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 12px 0;
+    padding: 8px 0;
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-default-border);
+}
+
+/* === Button Grid Layout === */
+.lm-btn-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.lm-btn-grid > Button {
+    width: 48%;
+    min-width: 140px;
+    margin: 6px;
+}
+
+/* === In-Box Header Style === */
+.lm-header--inbox {
+    -unity-font-style: bold;
+    font-size: var(--unity-metrics-default-font_normal_size);
+    margin: 12px 0 6px 0;
+    padding-top: 8px;
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-default-border);
+}
+
+.lm-header--inbox.lm-no-border {
+    padding-top: 0;
+    border-top-width: 0;
+}
+
+/* === Window Content Padding ===
+   Defined in LoreMindWindow.uss to avoid duplicate specificity issues. */

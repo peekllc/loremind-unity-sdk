@@ -1,0 +1,22 @@
+{
+    "name": "Peek.LoreMind.Runtime",
+    "rootNamespace": "Peek.LoreMind",
+    "references": [
+        "com.whisper.unity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.whisper.unity",
+            "expression": "0.0.0",
+            "define": "LOREMIND_WHISPER"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,49 @@
+{
+  "name": "dev.peekgames.loremind",
+  "version": "1.0.10",
+  "displayName": "LoreMind",
+  "description": "NPCs that know your game's lore. LoreMind gives your characters their own personality, knowledge and memory, and lets players talk to them by text or voice. Requires a LoreMind account.",
+  "unity": "2022.3",
+  "unityRelease": "62f2",
+  "keywords": [
+    "npc",
+    "dialogue",
+    "ai",
+    "lore",
+    "conversation",
+    "voice"
+  ],
+  "author": {
+    "name": "Peek, LLC",
+    "email": "support@peekgames.dev",
+    "url": "https://peekgames.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peekllc/loremind-unity-sdk.git"
+  },
+  "homepage": "https://www.peekgames.dev/docs/loremind-unity-sdk",
+  "bugs": {
+    "url": "https://peekgames.dev/support",
+    "email": "support@peekgames.dev"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "documentationUrl": "https://www.peekgames.dev/docs/loremind-unity-sdk",
+  "changelogUrl": "https://github.com/peekllc/loremind-unity-sdk/releases",
+  "licensesUrl": "https://loremind.peekgames.dev/terms",
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Examples",
+      "description": "An example scene with a talking NPC, chat UI and voice input prefabs. Needs Unity's UI package (com.unity.ugui).",
+      "path": "Samples~/Examples"
+    }
+  ]
+}

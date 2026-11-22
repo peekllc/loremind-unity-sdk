@@ -10,34 +10,27 @@ LoreMind is invite-only right now. [Request access](https://loremind.peekgames.d
 
 ### 2. Install from Package Manager
 
-LoreMind installs and updates through Unity's Package Manager.
+LoreMind installs and updates through Unity's Package Manager, from a Git URL. [Git](https://git-scm.com/downloads) must be installed on your computer.
 
-1. Open **Edit > Project Settings > Package Manager**. Under **Scoped Registries**, click **+** and enter:
-   - **Name:** `LoreMind`
-   - **URL:** `https://registry.npmjs.org`
-   - **Scope(s):** `dev.peekgames`
+1. Open **Window > Package Management > Package Manager** (Unity 6000.0 and 2022.3: **Window > Package Manager**).
+2. Click **+** and choose **Install package from git URL** (Unity 2022.3: **Add package from git URL**).
+3. Enter this URL and click **Install** (2022.3: **Add**):
 
-   Click **Save**.
-2. Open **Window > Package Manager**, select **My Registries > LoreMind**, select **LoreMind**, and click **Install**. (In Unity 2022.3, choose **My Registries** in the **Packages** menu at the top left.)
+   ```
+   https://github.com/peekllc/loremind-unity-sdk.git?path=/LoreMind
+   ```
 
-Or add this to your project's `Packages/manifest.json` (keep your other dependencies):
+Or add this to the `dependencies` in your project's `Packages/manifest.json`:
 
 ```json
-"scopedRegistries": [
-  { "name": "LoreMind", "url": "https://registry.npmjs.org", "scopes": ["dev.peekgames"] }
-],
-"dependencies": {
-  "dev.peekgames.loremind": "1.0.9"
-}
+"dev.peekgames.loremind": "https://github.com/peekllc/loremind-unity-sdk.git?path=/LoreMind"
 ```
 
-New versions show an **Update** button in Package Manager, and **Window > LoreMind > Control Panel > Settings > Updates** checks for them too. Release notes are on the [Releases](https://github.com/peekllc/loremind-unity-sdk/releases) page. The examples are a sample: in Package Manager, select **LoreMind > Samples > Import**.
+**Updates:** when a new version is out, **Window > LoreMind > Control Panel** shows **Update available** with a link to the release notes. To update, select **LoreMind** in Package Manager and click **Update** (if you don't see an **Update** button, open the **Manage** menu). Release notes are on the [Releases](https://github.com/peekllc/loremind-unity-sdk/releases) page. The examples are a sample: in Package Manager, select **LoreMind > Samples > Import**.
 
 **Already using LoreMind 1.0.8 or earlier?** Download `LoreMind-Upgrade-to-Package-Manager.unitypackage` from the [latest release](https://github.com/peekllc/loremind-unity-sdk/releases/latest), import it, and click **Move to Package Manager**. Your settings, API keys, scenes and prefabs are kept.
 
-**No access to registry.npmjs.org?** Download `dev.peekgames.loremind-<version>.tgz` from the [latest release](https://github.com/peekllc/loremind-unity-sdk/releases/latest) and use **Window > Package Manager > + > Install package from tarball**.
-
-**Requirements:** Unity 2022.3.62f2 or later, 6000.0.58f2 or later, 6000.2.6f2 or later, or any 6000.3 release. These versions include the fix for CVE-2025-59489 ([Unity security advisory](https://unity.com/security/sept-2025-01)). If you shipped a game built with an older editor, rebuild it with a patched version and release an update.
+**Requirements:** Unity 2022.3.62f2 or later, 6000.0.58f2 or later, 6000.2.6f2 or later, or 6000.3 or later. These versions include the fix for CVE-2025-59489 ([Unity security advisory](https://unity.com/security/sept-2025-01)). If you shipped a game built with an older editor, rebuild it with a patched version and release an update.
 
 ### 3. Configure API Keys
 

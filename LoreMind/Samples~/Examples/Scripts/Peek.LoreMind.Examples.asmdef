@@ -1,0 +1,26 @@
+{
+    "name": "Peek.LoreMind.Examples",
+    "rootNamespace": "Peek.LoreMind.Examples",
+    "references": [
+        "Peek.LoreMind.Runtime",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "LOREMIND_UGUI"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "LOREMIND_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,33 @@
+/* ============================================================
+   LoreMindWindow.uss - Editor window styles
+   ============================================================ */
+
+/* Window content padding — matches header/footer horizontal insets */
+.lm-window-content {
+    padding: 8px 12px;
+}
+
+/* Tab bar uses built-in Toolbar + ToolbarToggle (Unity 2021+ compatible).
+   No custom tab styles needed — .unity-toolbar and .unity-toolbar-toggle
+   provide correct padding, borders, and :checked state automatically. */
+
+/* Gradient banner for Welcome window */
+.lm-gradient-banner {
+    height: 90px;
+    justify-content: center;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(0, 0, 0, 0.3);
+}
+
+.lm-gradient-banner__title {
+    font-size: var(--unity-metrics-default-font_very_big_size); /* 19px, not 22 */
+    -unity-font-style: bold;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.lm-gradient-banner__subtitle {
+    color: white;
+    -unity-text-align: middle-center;
+}

@@ -1,0 +1,23 @@
+/* ============================================================
+   LoreMindInspector.uss - Inspector-specific styles
+   ============================================================ */
+
+/* Inspector root padding per Unity Foundations */
+.lm-inspector-root {
+    padding: 0;
+}
+
+/* Foldout section with header styling */
+.lm-foldout-header > .unity-foldout__toggle > .unity-foldout__text {
+    -unity-font-style: bold;
+}
+
+/* Play-mode section styling */
+.lm-play-mode-section {
+    margin-top: 4px;
+}
+
+/* Disabled preview fields: legible but clearly disabled */
+.lm-preview-field {
+    opacity: 0.4;
+}
