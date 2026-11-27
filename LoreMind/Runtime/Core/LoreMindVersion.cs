@@ -5,6 +5,6 @@ namespace Peek.LoreMind.Core
     /// </summary>
     internal static class LoreMindVersion
     {
-        internal const string Current = "1.0.10";
+        internal const string Current = "1.0.11";
     }
 }

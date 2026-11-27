@@ -268,7 +268,7 @@ namespace Peek.LoreMind.Editor
                     GUILayout.Space(5);
                     if (GUILayout.Button("View Documentation", _smallButtonStyle, GUILayout.Width(130)))
                     {
-                        Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk");
+                        Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk");
                     }
                 }
             }
@@ -321,7 +321,7 @@ namespace Peek.LoreMind.Editor
                 {
                     if (GUILayout.Button("Learn More", _smallButtonStyle, GUILayout.Width(100)))
                     {
-                        Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk/voice-input");
+                        Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk/voice-input");
                     }
                     GUILayout.Space(5);
                     if (GUILayout.Button("Add Voice Input", _smallButtonStyle, GUILayout.Width(110)))
@@ -344,12 +344,12 @@ namespace Peek.LoreMind.Editor
                 {
                     if (GUILayout.Button("Documentation", _buttonStyle))
                     {
-                        Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk");
+                        Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk");
                     }
 
                     if (GUILayout.Button("API Reference", _buttonStyle))
                     {
-                        Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk/api-reference");
+                        Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk/api-reference");
                     }
                 }
 
@@ -357,12 +357,12 @@ namespace Peek.LoreMind.Editor
                 {
                     if (GUILayout.Button("Examples", _buttonStyle))
                     {
-                        Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk");
+                        Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk");
                     }
 
                     if (GUILayout.Button("Support", _buttonStyle))
                     {
-                        Application.OpenURL("https://peekgames.dev/support");
+                        Application.OpenURL("mailto:support@peekgames.dev");
                     }
                 }
             }

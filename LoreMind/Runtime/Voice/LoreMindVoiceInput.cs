@@ -31,7 +31,7 @@ namespace Peek.LoreMind.Voice
     /// Requires: whisper.unity package (install via UPM; LOREMIND_WHISPER define is added automatically)
     /// </summary>
     [AddComponentMenu("LoreMind/Voice/Voice Input")]
-    [HelpURL("https://peekgames.dev/docs/loremind-unity-sdk/voice-input")]
+    [HelpURL("https://loremind.peekgames.dev/docs/unity-sdk/voice-input")]
     [RequireComponent(typeof(MicrophoneInputHandler))]
     [RequireComponent(typeof(SpeechCaptureController))]
     public class LoreMindVoiceInput : MonoBehaviour

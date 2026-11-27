@@ -211,7 +211,7 @@ namespace Peek.LoreMind.Editor
 
         private static void OpenDocumentation()
         {
-            Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk");
+            Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk");
         }
 
         #endregion
@@ -918,7 +918,7 @@ namespace Peek.LoreMind.Editor
             EditorGUILayout.Space(8);
             if (GUILayout.Button("Backend Setup Guide", GUILayout.Height(24)))
             {
-                Application.OpenURL("https://peekgames.dev/docs/loremind-unity-sdk/backend-setup");
+                Application.OpenURL("https://loremind.peekgames.dev/docs/unity-sdk/backend-setup");
             }
 
             EditorGUILayout.EndVertical();

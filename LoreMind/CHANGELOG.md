@@ -2,6 +2,15 @@
 
 All notable changes to the LoreMind Unity SDK. Full release notes: https://github.com/peekllc/loremind-unity-sdk/releases
 
+## [1.0.11] - 2026-11-26
+
+### Added
+- Signed players: `NPCRespondRequest.playerAssertion` and `LoreMindNPC.PlayerAssertion` send a token your game's server signed for the player. When your project requires signed players, long-term memory requests need it. Keep the signing secret on your server, never in a game build. See https://loremind.peekgames.dev/docs/api/signed-players
+- New error codes `PLAYER_ASSERTION_REQUIRED` and `PLAYER_ASSERTION_INVALID` (HTTP 403, nothing charged), also for custom backends that forward LoreMind's answer.
+
+### Changed
+- Documentation links now point to the LoreMind site: https://loremind.peekgames.dev/docs. The **Support** buttons open an email to support@peekgames.dev.
+
 ## [1.0.10] - 2026-11-22
 
 ### Changed

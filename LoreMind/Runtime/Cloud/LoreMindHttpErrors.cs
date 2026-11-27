@@ -16,7 +16,7 @@ namespace Peek.LoreMind.Cloud
     /// <item><term>400</term><description><see cref="LoreMindErrorCodes.UnknownKnowledgeTags"/> when the body's code says so, otherwise <see cref="LoreMindErrorCodes.ValidationError"/></description></item>
     /// <item><term>401</term><description><see cref="LoreMindErrorCodes.AuthFailed"/></description></item>
     /// <item><term>402</term><description><see cref="LoreMindErrorCodes.InsufficientCredits"/></description></item>
-    /// <item><term>403</term><description><see cref="LoreMindErrorCodes.TermsNotAccepted"/> when the body's code says so, otherwise <see cref="LoreMindErrorCodes.Forbidden"/></description></item>
+    /// <item><term>403</term><description><see cref="LoreMindErrorCodes.TermsNotAccepted"/>, <see cref="LoreMindErrorCodes.PlayerAssertionRequired"/> or <see cref="LoreMindErrorCodes.PlayerAssertionInvalid"/> when the body's code says so, otherwise <see cref="LoreMindErrorCodes.Forbidden"/></description></item>
     /// <item><term>404</term><description><see cref="LoreMindErrorCodes.EntityMindNotFound"/> or <see cref="LoreMindErrorCodes.NotFound"/></description></item>
     /// <item><term>429</term><description><see cref="LoreMindErrorCodes.RateLimited"/> with retryAfter</description></item>
     /// <item><term>503</term><description><see cref="LoreMindErrorCodes.LoreUnavailable"/> or <see cref="LoreMindErrorCodes.ServiceUnavailable"/> with retryAfter</description></item>
@@ -102,11 +102,7 @@ namespace Peek.LoreMind.Cloud
                     response = Error(LoreMindErrorCodes.InsufficientCredits, serverMessage ?? "Insufficient credits");
                     break;
                 case 403:
-                    response = Error(
-                        string.Equals(parsed?.code, LoreMindErrorCodes.TermsNotAccepted, StringComparison.Ordinal)
-                            ? LoreMindErrorCodes.TermsNotAccepted
-                            : LoreMindErrorCodes.Forbidden,
-                        serverMessage ?? "Access denied");
+                    response = Error(Map403Code(parsed?.code), serverMessage ?? "Access denied");
                     break;
                 case 404:
                     response = Error(
@@ -137,6 +133,23 @@ namespace Peek.LoreMind.Cloud
             }
 
             return new LoreMindRequestPolicy.Attempt(status, response, attemptRetryAfter);
+        }
+
+        /// <summary>
+        /// The SDK code for a 403: the body's own code when it is one of the 403 codes
+        /// the SDK knows, otherwise <see cref="LoreMindErrorCodes.Forbidden"/>.
+        /// </summary>
+        private static string Map403Code(string bodyCode)
+        {
+            switch (bodyCode)
+            {
+                case LoreMindErrorCodes.TermsNotAccepted:
+                case LoreMindErrorCodes.PlayerAssertionRequired:
+                case LoreMindErrorCodes.PlayerAssertionInvalid:
+                    return bodyCode;
+                default:
+                    return LoreMindErrorCodes.Forbidden;
+            }
         }
 
         /// <summary>

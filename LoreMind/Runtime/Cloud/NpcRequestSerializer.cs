@@ -10,7 +10,7 @@ namespace Peek.LoreMind.Cloud
     ///
     /// The field names match the server's strict request schema (unknown fields
     /// are rejected with HTTP 400): text, entityMindId, playerId, memory.retrieve,
-    /// context.*, conversationHistory[].role/content and activeKnowledgeTags.
+    /// context.*, conversationHistory[].role/content, activeKnowledgeTags and playerAssertion.
     /// Strings are escaped by <see cref="LoreMindJson"/>.
     /// </summary>
     internal static class NpcRequestSerializer
@@ -23,6 +23,9 @@ namespace Peek.LoreMind.Cloud
 
         /// <summary>Longest knowledge tag the server accepts (server schema: max 100 chars).</summary>
         internal const int MaxKnowledgeTagLength = 100;
+
+        /// <summary>Longest player assertion the server accepts, in characters.</summary>
+        internal const int MaxPlayerAssertionLength = 4096;
 
         /// <summary>The conversation history roles the server accepts.</summary>
         internal const string RoleUser = "user";
@@ -110,6 +113,8 @@ namespace Peek.LoreMind.Cloud
                 AppendStringArray(sb, request.activeKnowledgeTags);
             }
 
+            AppendOptionalString(sb, "playerAssertion", request.playerAssertion);
+
             sb.Append('}');
             return sb.ToString();
         }
@@ -148,8 +153,9 @@ namespace Peek.LoreMind.Cloud
         /// <summary>
         /// Checks the parts of <paramref name="request"/> the server would refuse with
         /// HTTP 400 that the SDK can check before sending: the active knowledge tags
-        /// (<see cref="ValidateActiveKnowledgeTags"/>) and the conversation history
-        /// (<see cref="ValidateConversationHistory"/>). Returns null when valid,
+        /// (<see cref="ValidateActiveKnowledgeTags"/>), the conversation history
+        /// (<see cref="ValidateConversationHistory"/>) and the player assertion's length
+        /// (<see cref="ValidatePlayerAssertion"/>). Returns null when valid,
         /// otherwise a message describing the problem.
         /// </summary>
         public static string ValidateRequest(NPCRespondRequest request)
@@ -157,7 +163,20 @@ namespace Peek.LoreMind.Cloud
             if (request == null)
                 return null;
             return ValidateActiveKnowledgeTags(request.activeKnowledgeTags)
-                   ?? ValidateConversationHistory(request.conversationHistory);
+                   ?? ValidateConversationHistory(request.conversationHistory)
+                   ?? ValidatePlayerAssertion(request.playerAssertion);
+        }
+
+        /// <summary>
+        /// Checks the player assertion's length (at most <see cref="MaxPlayerAssertionLength"/>
+        /// characters). Null or empty is valid: it is not sent. Returns null when valid,
+        /// otherwise a message describing the problem. The message never contains the token.
+        /// </summary>
+        public static string ValidatePlayerAssertion(string playerAssertion)
+        {
+            if (playerAssertion != null && playerAssertion.Length > MaxPlayerAssertionLength)
+                return $"The player assertion is {playerAssertion.Length} characters; the maximum is {MaxPlayerAssertionLength}.";
+            return null;
         }
 
         /// <summary>

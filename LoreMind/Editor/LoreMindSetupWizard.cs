@@ -15,8 +15,8 @@ namespace Peek.LoreMind.Editor
     public static class LoreMindSetupWizard
     {
         private const string DASHBOARD_URL = "https://loremind.peekgames.dev";
-        private const string DOCS_URL = "https://peekgames.dev/docs/loremind-unity-sdk";
-        private const string SUPPORT_URL = "https://peekgames.dev/support";
+        private const string DOCS_URL = "https://loremind.peekgames.dev/docs/unity-sdk";
+        private const string SUPPORT_URL = "mailto:support@peekgames.dev";
 
         #region Add Components Menu Items
 

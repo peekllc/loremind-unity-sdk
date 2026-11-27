@@ -28,7 +28,7 @@ namespace Peek.LoreMind.Editor.Updates
         internal const string GitUrl = "https://github.com/peekllc/loremind-unity-sdk.git?path=/LoreMind";
         internal const string LatestPackageJsonUrl = "https://raw.githubusercontent.com/peekllc/loremind-unity-sdk/main/LoreMind/package.json";
         internal const string ReleasesUrl = "https://github.com/peekllc/loremind-unity-sdk/releases";
-        internal const string InstallDocsUrl = "https://www.peekgames.dev/docs/loremind-unity-sdk/installation";
+        internal const string InstallDocsUrl = "https://loremind.peekgames.dev/docs/unity-sdk/installation";
 
         /// <summary>
         /// Optional: where to read the latest package.json instead (an https or file:// URL),

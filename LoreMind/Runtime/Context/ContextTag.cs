@@ -10,7 +10,7 @@ namespace Peek.LoreMind.Context
     /// allowing for rich, descriptive context like "Suspicious hooded figure" or "Glowing enchanted sword".
     /// </summary>
     [AddComponentMenu("LoreMind/Context Tag")]
-    [HelpURL("https://peekgames.dev/docs/loremind-unity-sdk/context-system")]
+    [HelpURL("https://loremind.peekgames.dev/docs/unity-sdk/context-system")]
     public class ContextTag : MonoBehaviour
     {
         [Header("Display")]

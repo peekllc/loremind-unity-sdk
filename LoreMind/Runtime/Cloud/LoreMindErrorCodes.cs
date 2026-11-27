@@ -78,6 +78,23 @@ namespace Peek.LoreMind.Cloud
         /// </summary>
         public const string TermsNotAccepted = "TERMS_NOT_ACCEPTED";
 
+        /// <summary>
+        /// HTTP 403: the project requires signed players, and this long-term memory
+        /// request (memory.retrieve true) has no <see cref="Data.NPCRespondRequest.playerAssertion"/>.
+        /// No reply was generated and nothing was charged. Your server must sign the player
+        /// and send the token with the request; retrying the same request fails the same way.
+        /// </summary>
+        public const string PlayerAssertionRequired = "PLAYER_ASSERTION_REQUIRED";
+
+        /// <summary>
+        /// HTTP 403: the <see cref="Data.NPCRespondRequest.playerAssertion"/> was refused
+        /// (malformed, expired, valid for more than 1 hour, signed with another secret, or
+        /// for another player). No reply was generated and nothing was charged. Get a new
+        /// token from your server, signed for this playerId with the current signing secret;
+        /// retrying with the same token fails the same way.
+        /// </summary>
+        public const string PlayerAssertionInvalid = "PLAYER_ASSERTION_INVALID";
+
         /// <summary>HTTP 404: the Entity Mind ID does not exist in this project.</summary>
         public const string EntityMindNotFound = "ENTITY_MIND_NOT_FOUND";
 
@@ -138,6 +155,8 @@ namespace Peek.LoreMind.Cloud
                 case ParseError:
                 case Forbidden:
                 case TermsNotAccepted:
+                case PlayerAssertionRequired:
+                case PlayerAssertionInvalid:
                 case EntityMindNotFound:
                 case NotFound:
                 case ServerError:

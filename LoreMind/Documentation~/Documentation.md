@@ -1,6 +1,6 @@
 # LoreMind Unity SDK — Documentation
 
-**Version:** 1.0.10
+**Version:** 1.0.11
 **Publisher:** PEEK
 **Website:** https://loremind.peekgames.dev
 
@@ -633,6 +633,18 @@ When long-term memory is turned on for your project (set by LoreMind support, wi
 
 **Requires:** Production setup with `playerId` provided in requests. See Section 7.
 
+#### Signed Players
+
+If your project requires signed players (dashboard: your project's **Settings > Signed Players**), every memory request needs a short-lived token that your game's server signed for the player. Usually your backend adds it to the request before forwarding it (see [Signed Players for Your Backend](#signed-players-for-your-backend)). If your backend hands the token to the game instead, pass it to the NPC:
+
+```csharp
+// The token comes from your game's backend, which signed it for this player
+npc.PlayerAssertion = await myBackend.GetLoreMindPlayerTokenAsync();
+var response = await npc.RespondAsync(playerText);
+```
+
+`PlayerAssertion` is sent as `playerAssertion` with every request until you change it, and is never saved with the scene. A token is valid for at most 1 hour, so replace it with a fresh one from your server before it expires: for example, get a new one for each conversation, or when a request fails with `PLAYER_ASSERTION_INVALID`. Never put the signing secret in your game build: only your server signs tokens. Without a valid token, memory requests fail with `PLAYER_ASSERTION_REQUIRED` or `PLAYER_ASSERTION_INVALID` (see [Error Codes](#error-codes)).
+
 ### Limiting What an NPC Knows
 
 `ActiveKnowledgeTags` narrows which of the Entity Mind's lore tags the NPC uses for the next requests (for example, only what the NPC knows in Act 1). It can only restrict, never expand, what the Entity Mind can access:
@@ -718,6 +730,7 @@ LayerMask SenseLayers { get; set; }
 
 // Memory (requires playerId in production)
 bool EnableMemoryRetrieval { get; set; }
+string PlayerAssertion { get; set; } // signed players: token from your server
 
 // Lore scope
 string[] ActiveKnowledgeTags { get; set; }
@@ -1519,7 +1532,7 @@ You need:
 
 1. **A working NPC in the Editor** — Complete Sections 2 and 3 first
 2. **A game backend** — PlayFab, Firebase, Nakama, or custom server
-3. **Backend code that calls LoreMind** — See the Server Integration guide at https://peekgames.dev/docs/loremind-platform-api
+3. **Backend code that calls LoreMind** — See the Server Integration guide at https://loremind.peekgames.dev/docs/api
 
 ### Configuring the SDK
 
@@ -1628,6 +1641,8 @@ npc.SetTransport(new DirectApiTransport("https://loremind.peekgames.dev/api/lore
 
 One transport serves one default player. When one server NPC talks to many players, either give each conversation its own `DirectApiTransport`, or call the transport yourself and set `request.playerId` on each request (from your own authenticated session): a `playerId` already on the request is kept. Set the transport mode to **SetInCode** so the build check does not warn.
 
+If your project requires signed players, also set `request.playerAssertion` on each memory request to a token signed for that `playerId` (see [Signed Players for Your Backend](#signed-players-for-your-backend)).
+
 ### Timeouts and Slow First Replies
 
 The first NPC request after a period of inactivity can take minutes. Size your backend for the worst case, not the typical one:
@@ -1679,6 +1694,30 @@ Avoid:
 - Email addresses (PII concerns)
 - Device IDs (players switch devices)
 
+### Signed Players for Your Backend
+
+With **Require Signed Players** on (dashboard: your project's **Settings > Signed Players**), LoreMind recalls and saves a player's memories only when the request also carries `playerAssertion`: a token your backend signed for that `playerId`. Requests that don't ask for memory are not affected.
+
+Your backend:
+
+1. Keeps the project's player signing secret in its environment, like the Server API Key. Never put it in a game build.
+2. Signs a token for each memory request: an HS256 JWT whose `sub` is the request's `playerId` (the one from the verified session, never one the game sent) and whose `exp` is at most 1 hour away (5 minutes is plenty).
+3. Adds it to the body as `playerAssertion` before forwarding:
+
+```json
+{
+  "text": "Do you remember me?",
+  "entityMindId": "em_innkeeper",
+  "playerId": "steam_76561198012345678",
+  "memory": { "retrieve": true },
+  "playerAssertion": "eyJhbGciOiJIUzI1NiJ9..."
+}
+```
+
+If your backend gives the token to the game instead, the game passes it with `npc.PlayerAssertion` (see [Signed Players](#signed-players)) and your backend forwards it unchanged. Without a valid token, the request fails with HTTP 403 `PLAYER_ASSERTION_REQUIRED` or `PLAYER_ASSERTION_INVALID`, and nothing is charged.
+
+Memory requests sent from the Unity Editor with your Server Key carry no token unless you set one, so while signed players are required, they are refused. Signing code for Node.js, Python and C#: https://loremind.peekgames.dev/docs/api/signed-players
+
 ### Testing Checklist
 
 Before shipping, verify:
@@ -1693,6 +1732,7 @@ Before shipping, verify:
 - [ ] LoreMind's status code, body and `Retry-After` header are forwarded unchanged
 - [ ] Rate limits reviewed in Dashboard
 - [ ] Long-term memory works (if using)
+- [ ] If signed players are required: your backend sends `playerAssertion` with every memory request, and the signing secret is not in your game build
 
 ### Security Best Practices
 
@@ -2313,6 +2353,8 @@ Every failure returns an `NPCResponse` with `success = false`, a code in `error`
 | `INSUFFICIENT_CREDITS` | Out of credits (HTTP 402) | Purchase more at https://loremind.peekgames.dev |
 | `FORBIDDEN` | Key not allowed for this call (HTTP 403), e.g. an Editor key (`sk_editor_`) used for NPC requests | Use a Server key |
 | `TERMS_NOT_ACCEPTED` | A team owner or admin must accept the updated Terms of Service (HTTP 403) | Sign in to the dashboard and accept them |
+| `PLAYER_ASSERTION_REQUIRED` | Your project requires signed players and this memory request has no `playerAssertion` (HTTP 403). No reply, no credits used | Have your server sign the player and send the token with the request; retrying unchanged does not help |
+| `PLAYER_ASSERTION_INVALID` | The `playerAssertion` was refused: malformed, expired, valid for more than 1 hour, signed with another secret, or for another player (HTTP 403). No reply, no credits used | Get a new token signed for this `playerId` with the current signing secret |
 | `ENTITY_MIND_NOT_FOUND` | The Entity Mind ID does not exist in this project (HTTP 404) | Pick the NPC again in the Inspector |
 | `NOT_FOUND` | Something else was not found (HTTP 404), e.g. the backend path | Check URLs |
 | `RATE_LIMITED` | Too many requests (HTTP 429) | Wait `retryAfter` seconds (from the `Retry-After` header) |
@@ -2488,6 +2530,10 @@ Try reimporting the SDK package or restarting Unity.
 
 LoreMind updated its Terms of Service. A team owner or admin must sign in to the dashboard and accept them; the key works again right after.
 
+#### `PLAYER_ASSERTION_REQUIRED` / `PLAYER_ASSERTION_INVALID`
+
+Your project requires signed players, and a memory request came without a valid `playerAssertion`. LoreMind did not reply and used no credits. Check that your backend signs a new token for each memory request, for the same `playerId` it sends, with the current signing secret, and that its clock is correct. In the Editor, memory requests carry no token unless you set `PlayerAssertion`: test memory in the dashboard Playground, or turn signed players on once your backend signs players. See [Signed Players for Your Backend](#signed-players-for-your-backend).
+
 #### `FORBIDDEN` with an `sk_editor_` key
 
 Editor keys cannot make NPC requests. Use a Server key (`sk_server_`) for the Editor Testing field and on your backend.
@@ -2585,7 +2631,7 @@ Your `AuthTokenProvider` returned no token or threw, so the SDK did not send the
 ### Resources
 
 - **Dashboard & Account**: https://loremind.peekgames.dev
-- **Online Documentation**: https://peekgames.dev/docs/loremind-unity-sdk
+- **Online Documentation**: https://loremind.peekgames.dev/docs/unity-sdk
 - **Releases and release notes**: https://github.com/peekllc/loremind-unity-sdk/releases
 
 ### Getting Help

@@ -19,7 +19,7 @@ namespace Peek.LoreMind.Context
     /// The Collider will be auto-configured as a trigger if not already.
     /// </summary>
     [AddComponentMenu("LoreMind/Location Zone")]
-    [HelpURL("https://peekgames.dev/docs/loremind-unity-sdk/context-system")]
+    [HelpURL("https://loremind.peekgames.dev/docs/unity-sdk/context-system")]
     public class LocationZone : MonoBehaviour
     {
         #region Inspector Fields

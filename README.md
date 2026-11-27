@@ -74,7 +74,9 @@ During development, the SDK calls LoreMind directly using your Server API Key. *
 Your Game (Client)  →  Your Backend  →  LoreMind API
 ```
 
-Your backend authenticates players with the login system you already use (Steam, Epic, or your own), keeps your LoreMind Server API Key in its environment, adds a `playerId` for long-term memory, and forwards requests to LoreMind. See [Backend Integration](https://www.peekgames.dev/docs/loremind-unity-sdk/backend-setup) for setup instructions and [Server Integration](https://www.peekgames.dev/docs/loremind-platform-api/server-integration) for backend code examples (Nakama, PlayFab, Node.js, Mirror).
+Your backend authenticates players with the login system you already use (Steam, Epic, or your own), keeps your LoreMind Server API Key in its environment, adds a `playerId` for long-term memory, and forwards requests to LoreMind. See [Backend Integration](https://loremind.peekgames.dev/docs/unity-sdk/backend-setup) for setup instructions and [Server Integration](https://loremind.peekgames.dev/docs/api/server-integration) for backend code examples (Nakama, PlayFab, Node.js, Mirror).
+
+**Signed players (optional):** turn on **Require Signed Players** in your project's settings, and your backend signs a short-lived token for each player's memory requests (`playerAssertion`). A leaked Server API Key alone then can't read or change a player's memories. Keep the signing secret on your backend, never in a game build. See [Signed Players](https://loremind.peekgames.dev/docs/api/signed-players).
 
 ## Documentation
 
@@ -82,23 +84,24 @@ Your backend authenticates players with the login system you already use (Steam,
 
 | Guide | Description |
 |-------|-------------|
-| [Installation](https://www.peekgames.dev/docs/loremind-unity-sdk/installation) | Install the SDK and configure API keys |
-| [Your First NPC](https://www.peekgames.dev/docs/loremind-unity-sdk/first-npc) | Build a talking NPC in minutes |
-| [LoreMindNPC Component](https://www.peekgames.dev/docs/loremind-unity-sdk/loremind-npc) | Main NPC component reference |
-| [Context System](https://www.peekgames.dev/docs/loremind-unity-sdk/context-system) | Situational awareness via RuntimeContext |
-| [Voice Input](https://www.peekgames.dev/docs/loremind-unity-sdk/voice-input) | Speech-to-text with Whisper |
-| [Backend Integration](https://www.peekgames.dev/docs/loremind-unity-sdk/backend-setup) | Configure the SDK for production |
-| [API Reference](https://www.peekgames.dev/docs/loremind-unity-sdk/api-reference) | Complete SDK API |
+| [Installation](https://loremind.peekgames.dev/docs/unity-sdk/installation) | Install the SDK and configure API keys |
+| [Your First NPC](https://loremind.peekgames.dev/docs/unity-sdk/first-npc) | Build a talking NPC in minutes |
+| [LoreMindNPC Component](https://loremind.peekgames.dev/docs/unity-sdk/loremind-npc) | Main NPC component reference |
+| [Context System](https://loremind.peekgames.dev/docs/unity-sdk/context-system) | Situational awareness via RuntimeContext |
+| [Voice Input](https://loremind.peekgames.dev/docs/unity-sdk/voice-input) | Speech-to-text with Whisper |
+| [Backend Integration](https://loremind.peekgames.dev/docs/unity-sdk/backend-setup) | Configure the SDK for production |
+| [API Reference](https://loremind.peekgames.dev/docs/unity-sdk/api-reference) | Complete SDK API |
 
 ### Platform & Server
 
 | Guide | Description |
 |-------|-------------|
-| [Platform Overview](https://www.peekgames.dev/docs/loremind-platform-api) | Dashboard, projects, and API keys |
-| [Server Integration](https://www.peekgames.dev/docs/loremind-platform-api/server-integration) | Backend code examples (Nakama, PlayFab, Node.js, Mirror) |
-| [Authentication](https://www.peekgames.dev/docs/loremind-platform-api/authentication) | API key types and security model |
-| [REST API Reference](https://www.peekgames.dev/docs/loremind-platform-api/api-reference) | Full REST API documentation |
-| [Long-Term Memory](https://www.peekgames.dev/docs/loremind-platform-api/long-term-memory) | Per-player memory system |
+| [Platform Overview](https://loremind.peekgames.dev/docs/api) | Dashboard, projects, and API keys |
+| [Server Integration](https://loremind.peekgames.dev/docs/api/server-integration) | Backend code examples (Nakama, PlayFab, Node.js, Mirror) |
+| [Authentication](https://loremind.peekgames.dev/docs/api/authentication) | API key types and security model |
+| [REST API Reference](https://loremind.peekgames.dev/docs/api/api-reference) | Full REST API documentation |
+| [Long-Term Memory](https://loremind.peekgames.dev/docs/api/long-term-memory) | Per-player memory system |
+| [Signed Players](https://loremind.peekgames.dev/docs/api/signed-players) | Require your backend to sign each player for memory requests |
 
 ## Pricing
 
@@ -109,9 +112,9 @@ See [plans and prices](https://loremind.peekgames.dev/pricing).
 ## Links
 
 - [LoreMind Platform](https://loremind.peekgames.dev): Dashboard, account, and billing
-- [Documentation](https://www.peekgames.dev/docs/loremind-unity-sdk): Full SDK and platform docs
-- [Product Page](https://peekgames.dev/assets/loremind): Features and overview
-- [Support](https://peekgames.dev/support): Get help
+- [Documentation](https://loremind.peekgames.dev/docs/unity-sdk): Full SDK and platform docs
+- [Installation](https://loremind.peekgames.dev/docs/unity-sdk/installation): Install the SDK and add your API keys
+- [Support](mailto:support@peekgames.dev): Get help
 - [Privacy Policy](https://loremind.peekgames.dev/privacy)
 - [Terms of Service](https://loremind.peekgames.dev/terms)
 

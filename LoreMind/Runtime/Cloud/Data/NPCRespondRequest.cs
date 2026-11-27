@@ -58,6 +58,31 @@ namespace Peek.LoreMind.Cloud.Data
         /// reply. Null or empty uses all of the mind's tags.
         /// </summary>
         public string[] activeKnowledgeTags;
+
+        /// <summary>
+        /// Optional token that proves which player this request is for, signed by your
+        /// game's backend for <see cref="playerId"/>. Sent as <c>playerAssertion</c> only
+        /// when set. At most 4,096 characters; a longer one is a VALIDATION_ERROR and
+        /// nothing is sent.
+        ///
+        /// When your project requires signed players, every long-term memory request
+        /// (<see cref="MemoryOptions.retrieve"/> true) needs a valid token, or it fails with
+        /// <see cref="LoreMindErrorCodes.PlayerAssertionRequired"/> or
+        /// <see cref="LoreMindErrorCodes.PlayerAssertionInvalid"/>. When it is not
+        /// required, the token is ignored.
+        ///
+        /// Your server signs the token (an HS256 JWT whose <c>sub</c> is the playerId,
+        /// valid for at most 1 hour) with your project's player signing secret. Keep the
+        /// signing secret on your server: never put it in a game build. A token expires,
+        /// so get a new one from your backend for each request. See
+        /// https://loremind.peekgames.dev/docs/api/signed-players
+        /// <code>
+        /// // On a dedicated server, for the player this request is for
+        /// request.playerId = session.PlayerId;
+        /// request.playerAssertion = await myBackend.SignLoreMindPlayerAsync(session.PlayerId);
+        /// </code>
+        /// </summary>
+        public string playerAssertion;
     }
 
     /// <summary>

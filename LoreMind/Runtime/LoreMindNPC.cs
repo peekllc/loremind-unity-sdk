@@ -27,7 +27,7 @@ namespace Peek.LoreMind
     /// Call ClearConversationHistory() when starting a new conversation.
     /// </summary>
     [AddComponentMenu("LoreMind/LoreMind NPC")]
-    [HelpURL("https://peekgames.dev/docs/loremind-unity-sdk/loremind-npc")]
+    [HelpURL("https://loremind.peekgames.dev/docs/unity-sdk/loremind-npc")]
     public class LoreMindNPC : MonoBehaviour, IContextSenseReceiver, ILocationZoneReceiver
     {
         #region Inspector Fields
@@ -234,6 +234,31 @@ namespace Peek.LoreMind
             get => _enableMemoryRetrieval;
             set => _enableMemoryRetrieval = value;
         }
+
+        /// <summary>
+        /// Optional token, signed by your game's server for this player, sent with every
+        /// request as <see cref="NPCRespondRequest.playerAssertion"/> while it is set.
+        /// When your project requires signed players, memory requests need it (see
+        /// <see cref="LoreMindErrorCodes.PlayerAssertionRequired"/> and
+        /// <see cref="LoreMindErrorCodes.PlayerAssertionInvalid"/>).
+        ///
+        /// Only your server signs tokens, with your project's player signing secret.
+        /// Never put the signing secret in a game build.
+        ///
+        /// The NPC keeps sending the same token until you change this property. A token is
+        /// valid for at most 1 hour, so replace it with a fresh one from your server
+        /// before it expires: for example, get a new one for each conversation, or when a
+        /// request fails with <see cref="LoreMindErrorCodes.PlayerAssertionInvalid"/>.
+        /// The token is kept in memory only, never saved with the scene. Null (the
+        /// default) sends none.
+        /// <code>
+        /// // The token comes from your game's backend, which signed it for this player
+        /// npc.PlayerAssertion = await myBackend.GetLoreMindPlayerTokenAsync();
+        /// var response = await npc.RespondAsync(playerText);
+        /// </code>
+        /// See https://loremind.peekgames.dev/docs/api/signed-players
+        /// </summary>
+        public string PlayerAssertion { get; set; }
 
         /// <summary>
         /// Optional subset of the Entity Mind's knowledge tags to use for requests.
@@ -939,6 +964,12 @@ namespace Peek.LoreMind
             if (_activeKnowledgeTags != null && _activeKnowledgeTags.Length > 0)
             {
                 request.activeKnowledgeTags = (string[])_activeKnowledgeTags.Clone();
+            }
+
+            // Signed players: the token the game's server signed for this player
+            if (!string.IsNullOrEmpty(PlayerAssertion))
+            {
+                request.playerAssertion = PlayerAssertion;
             }
 
             if (request.context != null)

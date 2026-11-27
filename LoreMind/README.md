@@ -233,6 +233,9 @@ The first request after a period of inactivity can take minutes. The SDK waits u
 ### `LORE_UNAVAILABLE`
 The NPC's lore was unavailable, so LoreMind did not reply (it never replies without lore) and used no credits. The SDK has already retried as the server asked (`Retry-After`). Let the player try again; never show a made-up line.
 
+### `PLAYER_ASSERTION_REQUIRED` / `PLAYER_ASSERTION_INVALID`
+Your project requires signed players, and a memory request had no valid `playerAssertion`. No reply, no credits used. Your backend signs a token for the same `playerId` and sends it as `playerAssertion` (or gives it to the game for `npc.PlayerAssertion`). A token is valid for at most 1 hour. `npc.PlayerAssertion` keeps the same token until you change it, so replace it with a fresh one from your server before it expires (for example, for each conversation, or after `PLAYER_ASSERTION_INVALID`). Never put the signing secret in a game build. See [Signed Players](https://loremind.peekgames.dev/docs/api/signed-players).
+
 ### Voice input not working
 1. Install whisper.unity via Package Manager (see Voice Input section above)
 2. Check that STT is enabled in Control Panel > Voice
@@ -241,9 +244,9 @@ The NPC's lore was unavailable, so LoreMind did not reply (it never replies with
 
 ## Support
 
-- Documentation: [peekgames.dev/docs/loremind-unity-sdk](https://peekgames.dev/docs/loremind-unity-sdk)
+- Documentation: [loremind.peekgames.dev/docs/unity-sdk](https://loremind.peekgames.dev/docs/unity-sdk)
 - Dashboard: [loremind.peekgames.dev](https://loremind.peekgames.dev)
-- Support: [peekgames.dev/support](https://peekgames.dev/support)
+- Support: [support@peekgames.dev](mailto:support@peekgames.dev)
 
 ## Updating from 1.0.8
 
@@ -260,6 +263,6 @@ Everything else updates automatically. After updating, LoreMind runs a one-time 
 
 ## Version
 
-1.0.10 (see CHANGELOG.md and the [release notes](https://github.com/peekllc/loremind-unity-sdk/releases))
+1.0.11 (see CHANGELOG.md and the [release notes](https://github.com/peekllc/loremind-unity-sdk/releases))
 
 © 2025 PEEK
